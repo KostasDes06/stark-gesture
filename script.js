@@ -686,9 +686,9 @@ function drawHand(
 
   visionCtx.lineWidth = 1.25;
   visionCtx.strokeStyle =
-    "rgba(115,255,105,.76)";
+    "rgba(88,166,255,.76)";
   visionCtx.shadowColor =
-    "rgba(115,255,105,.64)";
+    "rgba(88,166,255,.64)";
   visionCtx.shadowBlur = 8;
 
   for (
@@ -744,8 +744,8 @@ function drawHand(
 
     visionCtx.fillStyle =
       [4,8].includes(i)
-        ? "rgba(128,255,207,.98)"
-        : "rgba(115,255,105,.98)";
+        ? "rgba(255,90,105,.98)"
+        : "rgba(88,166,255,.98)";
 
     visionCtx.fill();
   }
@@ -777,7 +777,7 @@ function drawHand(
     );
 
     visionCtx.strokeStyle =
-      "rgba(128,255,207,.75)";
+      "rgba(255,90,105,.75)";
 
     visionCtx.lineWidth = 1;
 
@@ -935,7 +935,7 @@ function createExplosion(centerX, centerY) {
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       size: 1 + Math.random() * 3.5,
-      hue: 177 + Math.random() * 55,
+      hue: Math.random() < 0.5 ? 205 + Math.random() * 25 : 345 + Math.random() * 20,
       life: 0.55 + Math.random() * 0.95,
       age: 0,
       born: now
@@ -960,10 +960,10 @@ function renderExplosion(timestamp) {
   if (ringAlpha > 0) {
     ctx.beginPath();
     ctx.arc(state.explosionX, state.explosionY, burstRadius, 0, Math.PI * 2);
-    ctx.strokeStyle = `rgba(175, 255, 125, ${ringAlpha})`;
+    ctx.strokeStyle = `rgba(255, 110, 125, ${ringAlpha})`;
     ctx.lineWidth = 2 + ringAlpha * 8;
     ctx.shadowBlur = 28;
-    ctx.shadowColor = "#73ff69";
+    ctx.shadowColor = "#ff4d5e";
     ctx.stroke();
   }
 
@@ -1290,7 +1290,7 @@ function renderEffects(
     );
 
     fxCtx.fillStyle =
-      `rgba(115,255,105,${
+      `rgba(88,166,255,${
         particle.alpha * pulse
       })`;
 
@@ -1326,12 +1326,12 @@ function renderEffects(
 
     gradient.addColorStop(
       0,
-      "rgba(115,255,105,.18)"
+      "rgba(88,166,255,.18)"
     );
 
     gradient.addColorStop(
       1,
-      "rgba(115,255,105,0)"
+      "rgba(88,166,255,0)"
     );
 
     fxCtx.fillStyle =
