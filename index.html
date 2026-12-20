@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+  <meta name="theme-color" content="#030a05" />
+  <title>StarkGesture — Gesture Interface</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+<div id="app">
+
+  <!-- =======================================================
+       TOP BAR
+  ======================================================== -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-core"></div>
+
+      <div>
+        <div class="brand-title">STARKGESTURE</div>
+        <div class="brand-subtitle">HOLOGRAPHIC SPHERE CONTROL</div>
+      </div>
+    </div>
+
+    <div class="top-status">
+      <div id="statusDot" class="status-dot"></div>
+      <span id="topStatus">SYSTEM STANDBY</span>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       WORKSPACE
+  ======================================================== -->
+  <main class="workspace">
+
+    <!-- LEFT -->
+    <section class="column">
+
+      <div class="glass-panel camera-panel">
+        <div class="panel-header">
+          <span class="panel-title">VISION INPUT</span>
+          <span class="panel-code">CAM-01</span>
+        </div>
+
+        <div class="panel-body">
+          <div class="camera-stage">
+
+            <video
+              id="video"
+              playsinline
+              muted
+              autoplay
+            ></video>
+
+            <canvas id="visionCanvas"></canvas>
+            <canvas id="fxCanvas"></canvas>
+
+            <div class="camera-scanline"></div>
+
+            <div class="camera-overlay">
+              <div class="corner tl"></div>
+              <div class="corner tr"></div>
+              <div class="corner bl"></div>
+              <div class="corner br"></div>
+
+              <div class="camera-label">
+                LOCAL VISION PIPELINE
+              </div>
+
+              <div id="cameraState" class="camera-state">
+                STANDBY
+              </div>
+            </div>
+
+            <div id="cameraButtonWrap" class="camera-button-wrap">
+              <button id="startCamera" class="primary-button">
+                INITIALIZE CAMERA
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel">
+        <div class="panel-header">
+          <span class="panel-title">TRACKING DATA</span>
+          <span class="panel-code">LIVE</span>
+        </div>
+
+        <div class="panel-body">
+
+          <div class="status-list">
+
+            <div class="status-row">
+              <div class="status-name">HAND COUNT</div>
+              <div id="handCount" class="status-value">0</div>
+            </div>
+
+            <div class="status-row">
+              <div class="status-name">GESTURE</div>
+              <div id="gestureMini" class="status-value">NONE</div>
+            </div>
+
+            <div class="status-row">
+              <div class="status-name">CONFIDENCE</div>
+              <div id="confidenceMini" class="status-value">0%</div>
+            </div>
+
+            <div class="status-row">
+              <div class="status-name">FPS</div>
+              <div id="fpsMini" class="status-value">0</div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CENTER -->
+    <section id="centerStage" class="center-stage">
+
+      <canvas id="sphereFxCanvas"></canvas>
+
+      <div class="instruction">
+        ONE-HAND HOLOGRAPHIC OBJECT CONTROL
+      </div>
+
+      <div class="micro-hud">
+        <div class="small">HOLOGRAPHIC OBJECT</div>
+        <div id="sphereStatus" class="big">SPHERE STABLE</div>
+      </div>
+
+      <div class="system-core" id="systemCore">
+        <div class="sphere-aura">
+          <div class="sphere-shell">
+            <div class="sphere-core-light"></div>
+          </div>
+        </div>
+
+        <div class="core-label">
+          <div class="core-label-main">HOLOGRAPHIC SPHERE</div>
+          <div class="core-label-sub" id="coreState">
+            AWAITING GESTURE
+          </div>
+        </div>
+      </div>
+
+      <div id="cursor" class="cursor"></div>
+
+    </section>
+
+    <!-- RIGHT -->
+    <section class="column right-column">
+
+      <div class="glass-panel">
+        <div class="panel-header">
+          <span class="panel-title">SYSTEM STATUS</span>
+          <span class="panel-code">CORE</span>
+        </div>
+
+        <div class="panel-body">
+
+          <div class="status-list">
+
+            <div class="status-row">
+              <div class="status-name">VISION ENGINE</div>
+              <div id="visionStatus" class="status-value">
+                OFFLINE
+              </div>
+            </div>
+
+            <div class="status-row">
+              <div class="status-name">CAMERA</div>
+              <div id="cameraStatus" class="status-value">
+                STANDBY
+              </div>
+            </div>
+
+            <div class="status-row">
+              <div class="status-name">HAND TRACKING</div>
+              <div id="trackingStatus" class="status-value">
+                IDLE
+              </div>
+            </div>
+
+            <div class="status-row">
+              <div class="status-name">GESTURE ENGINE</div>
+              <div id="gestureStatus" class="status-value">
+                READY
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="glass-panel">
+
+        <div class="panel-header">
+          <span class="panel-title">CURRENT GESTURE</span>
+          <span class="panel-code">G-01</span>
+        </div>
+
+        <div class="panel-body gesture-display">
+
+          <div>
+            <div id="gestureName" class="gesture-name">
+              NONE
+            </div>
+
+            <div id="gestureDescription" class="gesture-description">
+              Pinch thumb and index to move. Point up and twist to guide the sphere. Thumb-middle pinch zooms; a fist bursts it.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="glass-panel control-panel">
+
+        <div class="panel-header">
+          <span class="panel-title">GESTURE CONTROLS</span>
+          <span class="panel-code">3D</span>
+        </div>
+
+        <div class="panel-body control-guide">
+          <div><b>THUMB + INDEX FINGER PINCH</b><span>Move the sphere around.</span></div>
+          <div><b>POINT UP + TWIST</b><span>Guide and rotate the sphere.</span></div>
+          <div><b>THUMB + MIDDLE FINGER PINCH</b><span>Keep index finger raised; move up to zoom in and down to zoom out.</span></div>
+          <div><b>MAKE A FIST</b><span>Trigger a particle burst; Sphere reforms in 2 seconds.</span></div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast">
+    SYSTEM INITIALIZING
+  </div>
+
+  <div class="bottombar">
+    <div class="bottom-note">
+      CAMERA DATA <span>PROCESSED LOCALLY</span>
+    </div>
+
+    <div class="bottom-note">
+      GESTURE CONTROLS <span>MOVE / TWIST / ZOOM / BURST</span>
+    </div>
+
+    <div class="bottom-note">LOCAL VISION <span>NO UPLOAD</span></div>
+  </div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
